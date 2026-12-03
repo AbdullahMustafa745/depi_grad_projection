@@ -83,6 +83,7 @@ Dashboard filter:
 ```text
 rule.id: "100202" AND rule.mitre.id: *
 ```
+<img width="840" height="433" alt="image" src="https://github.com/user-attachments/assets/276cbad7-dd85-4ce5-8677-57e2e34acfcd" />
 
 *Figure 3 (page 3) shows Rule `100202` mapped to `T1070.001`.*
 
@@ -99,11 +100,15 @@ Dashboard filter:
 rule.id: "100207" AND rule.mitre.id: *
 ```
 
+<img width="840" height="442" alt="image" src="https://github.com/user-attachments/assets/2a0d4fa4-4e03-4ead-9530-84d4ba0bd64d" />
+
 *Figure 4 (page 3) shows Rule `100207` mapped to `T1059.001` and `T1105`.*
 
 ### 5.4 Alert Details
 
 Selecting a technique in the Framework tab opens its associated alerts. The report notes that the alert details include the time, agent, tactic, level, and rule ID. Alerts from both PowerShell rules (`100206` and `100207`) appear under the PowerShell technique.
+
+<img width="810" height="504" alt="image" src="https://github.com/user-attachments/assets/8f63259d-5d5b-4511-ae47-876ea38973ec" />
 
 *Figure 5 (page 4) shows the alerts listed under the PowerShell technique.*
 
