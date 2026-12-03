@@ -59,7 +59,6 @@ Rule `100200` remains the individual failed-logon detection rule. The frequency 
 
 The screenshot below shows the Wazuh Events view with failed-logon alerts from rule `100200` and a brute-force correlation alert from rule `100201`. The displayed alert description reports 12 failures in two minutes.
 
-![Wazuh Events showing Windows brute-force detection after threshold tuning](windows_bruteforce_tuning.webp)
 
 ## 4. Summary
 
