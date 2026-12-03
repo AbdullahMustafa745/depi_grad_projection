@@ -84,6 +84,8 @@ New-Item -ItemType Directory -Path "C:\PSTranscripts" -Force
 
 Open a new PowerShell session and run several commands. Transcript files should appear in date-based folders, such as `C:\PSTranscripts\20261201\`, confirming that transcription is working.
 
+<img width="1016" height="585" alt="image" src="https://github.com/user-attachments/assets/72cea794-f6e7-45a3-af59-6ff2276629df" />
+
 *Figure 1 in the source report (page 2) shows Module Logging, Script Block Logging, and Transcription enabled in Group Policy.*
 
 ## 5. Wazuh Log Collection
@@ -266,6 +268,8 @@ The updated rules were tested on `DESKTOP-D91IKCJ`, and the test commands in Sec
 | Rule ID | Detection | Level | Visible alert times (Dec 3) |
 |---:|---|---:|---|
 | `100207` | Suspicious PowerShell URL | 10 | `21:30:44`, `21:30:48`, `21:32:50` |
+
+<img width="960" height="200" alt="image" src="https://github.com/user-attachments/assets/93d111ca-70d3-4738-8f6a-0d47d449e392" />
 
 *Figure 2 in the source report (page 6) shows the UC7 alerts in the Wazuh Dashboard after the rule update.*
 
