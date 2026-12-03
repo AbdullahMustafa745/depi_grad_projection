@@ -44,6 +44,8 @@ A new case report for rule `100102` should also appear on the Wazuh Manager.
 The source report shows that the model returned an invalid MITRE ID, `TA2021_02_01-BRUTEForce`. The correct technique for SSH brute force is `T1110`.
 
 A small language model may generate incorrect details. AI triage is advisory for the analyst and must not trigger response actions. The response action is selected from the Wazuh rule ID.
+<img width="932" height="326" alt="image" src="https://github.com/user-attachments/assets/d6d6c4af-3a70-4c8c-bee7-2faca4cf16b9" />
+
 
 ## Test 2: New Windows Service (Rule 100205)
 
@@ -75,6 +77,8 @@ The start type should show:
 ```
 
 A case report for rule `100205` with `Action: remove_service` should appear on the Wazuh Manager.
+<img width="1006" height="336" alt="image" src="https://github.com/user-attachments/assets/1f402e45-22ee-4732-9a29-f42f1f7fceb0" />
+
 
 ## Test 3: New Windows User Account (Rule 100203)
 
@@ -107,15 +111,10 @@ Account active: No
 The source report states that this behavior was confirmed for the test accounts `soartest` and `soartest2`.
 
 A case report for rule `100203` with `Action: disable_user` should appear on the Wazuh Manager.
+<img width="995" height="332" alt="image" src="https://github.com/user-attachments/assets/da1ef092-48e4-4870-b9b7-1a20a52f0d84" />
 
-## Evidence and case reports
 
-The source PDF includes example case-report screenshots:
-- **Page 15 / Figure 2:** Rule `100102`, action `block_ip`.
-- **Page 16 / Figure 3:** Rule `100205`, action `remove_service`. The figure notes that AI triage timed out.
-- **Page 17 / Figure 4:** Rule `100203`, action `disable_user`. The figure notes that AI triage timed out.
 
-These examples show that the response action is recorded in the case report even when AI triage times out.
 
 ## Important safety and testing notes
 
