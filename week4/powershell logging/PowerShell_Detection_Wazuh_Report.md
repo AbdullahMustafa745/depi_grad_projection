@@ -279,4 +279,3 @@ Module Logging, Script Block Logging, and PowerShell Transcription were enabled 
 
 ---
 
-**Source:** `PowerShell_Detection_Wazuh_Report.docx` (6 pages, December 3, 2026).
