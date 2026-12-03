@@ -1,9 +1,9 @@
 # SOAR Lab Installation and Initial Setup
 
-This guide covers installation and initial configuration of the SOAR lab components: Wazuh Manager, Ansible, Ollama, and the Ubuntu target.
+This guide covers installation and initial configuration of the SOAR lab components
 
 
-## 2. Install Ansible and Dependencies on the Wazuh Manager
+## 1. Install Ansible and Dependencies on the Wazuh Manager
 
 Run on the Wazuh Manager:
 
@@ -24,7 +24,7 @@ Verify Ansible:
 ansible --version
 ```
 
-## 3. Install Ollama
+## 2. Install Ollama
 
 Run on the Wazuh Manager:
 
@@ -52,7 +52,7 @@ ollama run llama3.2:3b "hi"
 
 The first request may take longer while the model loads.
 
-## 4. Create the SOAR Working Directories
+## 3. Create the SOAR Working Directories
 
 Run on the Wazuh Manager:
 
@@ -68,7 +68,7 @@ The directory structure will be:
 └── cases/
 ```
 
-## 5. Generate an SSH Key for the Ubuntu Agent
+## 4. Generate an SSH Key for the Ubuntu Agent
 
 Generate an RSA key pair on the Wazuh Manager:
 
@@ -96,18 +96,18 @@ sudo ssh -i /var/ossec/integrations/soar/soar_key \
   UBUNTU_USER@UBUNTU_AGENT_IP
 ```
 
-## 6. Configure the Ubuntu Agent
+## 5. Configure the Ubuntu Agent
 
 Run on the Ubuntu agent.
 
-### 6.1 Install required packages
+### 5.1 Install required packages
 
 ```bash
 sudo apt update
 sudo apt install -y iptables openssh-server
 ```
 
-## 7. SOAR Configuration and Implementation Files
+## 6. SOAR Configuration and Implementation Files
 
 The SOAR project also includes the following configuration and implementation files:
 
