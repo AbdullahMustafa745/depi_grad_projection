@@ -1,0 +1,38 @@
+- name: SOAR - Windows persistence removal
+  hosts: "{{ target_host }}"
+  vars:
+    protected_users: ["Administrator", "ADMIN_USER_HERE"]
+    protected_services: ["wuauserv", "WinDefend", "wazuh"]
+    delete_service: false
+
+  tasks:
+    - name: Evidence - service config
+      ansible.windows.win_shell: sc.exe qc "{{ service_name }}"
+      register: svc_cfg
+      when: action == "remove_service"
+      changed_when: false
+
+    - name: Stop and disable malicious service
+      ansible.windows.win_service:
+        name: "{{ service_name }}"
+        state: stopped
+        start_mode: disabled
+      when: action == "remove_service" and service_name not in protected_services
+
+    - name: Delete service (only if enabled)
+      ansible.windows.win_service:
+        name: "{{ service_name }}"
+        state: absent
+      when: action == "remove_service" and delete_service | bool and service_name not in protected_services
+
+    - name: Disable newly created user
+      ansible.windows.win_user:
+        name: "{{ user_name }}"
+        account_disabled: true
+      when: action == "disable_user" and user_name not in protected_users
+
+    - name: Save evidence
+      ansible.builtin.copy:
+        dest: "/var/ossec/integrations/soar/cases/{{ case_id }}_win_evidence.txt"
+        content: "{{ svc_cfg.stdout | default('n/a') }}"
+      delegate_to: localhost
