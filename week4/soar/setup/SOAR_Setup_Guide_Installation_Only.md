@@ -2,30 +2,6 @@
 
 This guide covers installation and initial configuration of the SOAR lab components: Wazuh Manager, Ansible, Ollama, and the Ubuntu target.
 
-It does **not** cover custom detection rules, the `custom-soar` integration code, playbook implementation, Windows WinRM setup, or workflow testing. Those belong in separate documentation.
-
-## 1. Lab Environment
-
-| Machine | Role | IP address | Main purpose |
-|---|---|---|---|
-| Wazuh Manager | SOAR host | `192.168.67.134` | Hosts Ansible, Ollama, and SOAR files |
-| Ubuntu agent | Linux target | `192.168.67.133` | Linux response target |
-| Windows agent | Windows target | `192.168.67.139` | Windows response target |
-| Test VM | Attacker/test machine | Set according to your lab | Generates test activity |
-
-### Prerequisites
-
-- All VMs must be connected to a network that allows the required communication.
-- The Wazuh Manager should have at least 8 GB RAM and 4 CPUs, as recommended by the lab guide.
-- Wazuh Manager, Indexer, and Dashboard should be installed.
-- Both Ubuntu and Windows Wazuh agents should be installed and registered.
-- Confirm that both agents appear as **Active** in the Wazuh Dashboard.
-
-Check the manager listener:
-
-```bash
-sudo ss -tlnp | grep 1514
-```
 
 ## 2. Install Ansible and Dependencies on the Wazuh Manager
 
@@ -131,50 +107,8 @@ sudo apt update
 sudo apt install -y iptables openssh-server
 ```
 
-### 6.2 Configure sudo for Ansible
 
-Replace `UBUNTU_USER` with the actual Ubuntu username:
 
-```bash
-echo "UBUNTU_USER ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/soar
-sudo chmod 440 /etc/sudoers.d/soar
-sudo visudo -c
-```
 
-The `visudo` command should confirm that the sudoers configuration is valid.
 
-### 6.3 Enable Syscheck monitoring for persistence locations
-
-Open the Ubuntu Wazuh Agent configuration:
-
-```bash
-sudo nano /var/ossec/etc/ossec.conf
-```
-
-Inside the existing `<syscheck>` block, add:
-
-```xml
-<directories realtime="yes">/etc/cron.d,/etc/systemd/system</directories>
-```
-
-Restart the Wazuh Agent:
-
-```bash
-sudo systemctl restart wazuh-agent
-sudo systemctl status wazuh-agent
-```
-
-Check the agent log for real-time monitoring:
-
-```bash
-sudo grep -i "real time monitoring" /var/ossec/logs/ossec.log | tail -3
-```
-
-## 7. Configure Ansible on the Wazuh Manager
-
-Create the Ansible configuration file using the separate [`ansible.cfg`](../config/ansible.cfg) file in the repository.
-
-Place it at:
-
-`/var/ossec/integrations/soar/ansible.cfg`
 
