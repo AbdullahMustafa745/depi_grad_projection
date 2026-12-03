@@ -44,7 +44,7 @@ A new case report for rule `100102` should also appear on the Wazuh Manager.
 The source report shows that the model returned an invalid MITRE ID, `TA2021_02_01-BRUTEForce`. The correct technique for SSH brute force is `T1110`.
 
 A small language model may generate incorrect details. AI triage is advisory for the analyst and must not trigger response actions. The response action is selected from the Wazuh rule ID.
-<img width="932" height="326" alt="image" src="https://github.com/user-attachments/assets/d6d6c4af-3a70-4c8c-bee7-2faca4cf16b9" />
+<img width="2120" height="742" alt="Wazuh SOAR SSH Brute Force Report" src="https://github.com/user-attachments/assets/56fc12fe-45ef-4e7a-b3e7-03fe727242aa" />
 
 
 ## Test 2: New Windows Service (Rule 100205)
