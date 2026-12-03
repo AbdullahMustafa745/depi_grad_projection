@@ -70,6 +70,8 @@ Dashboard filter:
 rule.id: "100200" AND rule.mitre.id: *
 ```
 
+<img width="1107" height="570" alt="1" src="https://github.com/user-attachments/assets/d40de049-0357-475a-b9a7-95956f7a4dc0" />
+
 *Figure 2 (page 2) shows Rule `100200` mapped to `T1110` in the Framework tab.*
 
 ### 5.2 Security Log Clearing – T1070.001
