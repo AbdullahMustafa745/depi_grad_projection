@@ -28,7 +28,8 @@ The technique ID is added inside the rule using a MITRE tag. Example from the re
 </rule>
 ```
 
-*Figure 1 in the source report (page 1) shows MITRE tags inside `Windows_Rules.xml`.*
+<img width="907" height="514" alt="MITRE tags inside Windows_Rules xml" src="https://github.com/user-attachments/assets/8de1fa32-bb5d-4a06-a618-8c087ae3e166" />
+
 
 ## 3. Windows Rule Mapping
 
