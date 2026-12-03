@@ -124,11 +124,9 @@ For each alert processed through the workflow, the expected artifacts are:
 ```text
 case-files/
 ├── report.md
-└── evidence.txt
 ```
 
 - `report.md` contains the readable incident report.
-- `evidence.txt` contains the supporting evidence collected during the workflow.
 
 ## 8. Summary
 
