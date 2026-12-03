@@ -117,5 +117,3 @@ Selecting a technique in the Framework tab opens its associated alerts. The repo
 Adding MITRE technique IDs to custom Wazuh rules allows Wazuh to classify alerts automatically. This helps analysts understand the behavior represented by an alert, prioritize investigations, and identify which ATT&CK techniques are covered by the configured detection rules.
 
 ---
-
-**Source:** `MITRE_Mapping_Wazuh_Report.docx` (4 pages, December 3, 2026).
