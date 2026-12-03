@@ -7,26 +7,8 @@ This workflow connects Wazuh detection with automated response actions using a c
 When an event happens on a monitored Windows or Ubuntu endpoint, the Wazuh Manager generates an alert. The custom SOAR Python script receives the alert and calls the response integration. Ansible runs the selected playbook on the target machine first. After the response action, Ollama is used for AI-assisted triage. Finally, the workflow stores the incident report and supporting evidence as case files.
 
 **Pipeline:**
+<img width="1000" height="355" alt="image" src="https://github.com/user-attachments/assets/520d9a85-e1c4-4231-9f9d-198614b88f6f" />
 
-```text
-Target Agent
-    |
-    v
-Wazuh Manager
-    |  Alert JSON / rule match
-    v
-custom-soar Python integration
-    |  Calls the response integration
-    v
-Ansible
-    |  Runs the playbook on the target first
-    v
-Ollama
-    |  AI-assisted triage added afterwards
-    v
-Case Files
-       report.md + evidence.txt
-```
 
 *Figure 1: Flow of one alert through the SOAR pipeline, based on the supplied architecture diagram.*
 
