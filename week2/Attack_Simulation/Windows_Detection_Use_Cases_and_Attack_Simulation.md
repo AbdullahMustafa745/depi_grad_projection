@@ -22,6 +22,9 @@ Run the following PowerShell command:
 
 The script attempts to connect 14 times to the local machine's `IPC$` share using an invalid username and password. Each attempt is intended to generate a failed network logon event. Windows records failed logons as Event ID `4625` in the Security log, which the Wazuh agent forwards to the Wazuh server.
 
+<img width="554" height="94" alt="image" src="https://github.com/user-attachments/assets/0010da6b-c611-49db-8ef1-3c061256c123" />
+
+
 ### Detection use case and logic
 
 **Use case:** Detect password guessing against a Windows account.
@@ -57,6 +60,9 @@ Invoke-AtomicTest T1543.003 -TestNumbers 2 -Cleanup
 
 With administrator rights, the Atomic Red Team test installs a new service. An attacker could use a service to keep a program running or have it start again after a reboot. Windows records service installation as Event ID `7045` in the System log.
 
+<img width="565" height="110" alt="image" src="https://github.com/user-attachments/assets/b97ac625-1032-4a41-b159-fa922d12bac0" />
+
+
 ### Detection use case and logic
 
 **Use case:** Detect a new service that could be used for persistence.
@@ -67,7 +73,11 @@ With administrator rights, the Atomic Red Team test installs a new service. An a
 ### Evidence
 
 - **Command screenshot:** Windows Use Case 2 — test execution.
+  <img width="520" height="184" alt="image" src="https://github.com/user-attachments/assets/66842896-d0af-4523-a39a-8483f83d2161" />
+
 - **Alert screenshot:** Windows Use Case 2 — Wazuh alert.
+- <img width="562" height="199" alt="image" src="https://github.com/user-attachments/assets/001d478b-d05c-4d86-a68d-73b8a09f7d23" />
+
 
 ## Windows Use Case 3: Local Account Creation
 
@@ -92,6 +102,9 @@ Invoke-AtomicTest T1136.001 -TestNumbers 4 -Cleanup
 
 The Atomic Red Team test creates a new local user. An attacker could use an additional account to regain access to a machine later, even if the initial access method is closed. Windows records local account creation as Event ID `4720`.
 
+<img width="568" height="104" alt="image" src="https://github.com/user-attachments/assets/3b7a1ed8-2cb6-42f3-8753-0f6b8ccd4f71" />
+
+
 ### Detection use case and logic
 
 **Use case:** Detect unexpected creation of local accounts.
@@ -102,7 +115,12 @@ The Atomic Red Team test creates a new local user. An attacker could use an addi
 ### Evidence
 
 - **Command screenshot:** Windows Use Case 3 — test execution.
+  <img width="384" height="92" alt="image" src="https://github.com/user-attachments/assets/667756bd-97be-4697-b9bc-b382310084df" />
+
 - **Alert screenshot:** Windows Use Case 3 — Wazuh alert.
+
+  <img width="563" height="149" alt="image" src="https://github.com/user-attachments/assets/5264b235-d30d-488f-b244-b2e143fcf901" />
+
 
 ## Windows Use Case 4: PowerShell Scripted Download
 
@@ -127,6 +145,8 @@ The test uses the benign address `example.com`.
 ### Attack vector path
 
 A new PowerShell process requests a web page using `Invoke-WebRequest`, similar to how an attacker might download a tool or payload. PowerShell logging records the command and script block.
+<img width="577" height="146" alt="image" src="https://github.com/user-attachments/assets/4e8cf650-c18a-4fbc-85aa-75add75e55a8" />
+
 
 ### Detection use case and logic
 
