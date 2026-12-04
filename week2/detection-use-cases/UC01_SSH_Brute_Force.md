@@ -9,7 +9,7 @@
 | Objective | Detect repeated SSH authentication failures that may indicate password guessing |
 | Platform | Linux |
 | Log source | SSH authentication logs (`/var/log/auth.log` or `/var/log/secure`, depending on distribution) |
-| Wazuh rules | `100100`, `100115` |
+| Wazuh rules | `100100`, `100101` |
 | MITRE ATT&CK | T1110.001 – Password Guessing |
 | Severity | High |
 
@@ -20,7 +20,7 @@ An attacker repeatedly attempts to authenticate to a Linux host over SSH. The at
 ## Detection logic
 
 - Rule `100100` correlates SSH authentication failures matching parent rule `5760`.
-- Rule `100115` correlates invalid-user SSH authentication failures matching parent rule `5710`.
+- Rule `100101` correlates invalid-user SSH authentication failures matching parent rule `5710`.
 - Both rules use source-IP correlation and a frequency/time window.
 - The tuned threshold documented for this project is 12 matching failures from the same source IP within 120 seconds. Confirm that the deployed Wazuh rules use this threshold.
 
@@ -30,7 +30,7 @@ An attacker repeatedly attempts to authenticate to a Linux host over SSH. The at
 - Target username, when available
 - Event timestamp
 - Parent rule match (`5760` or `5710`)
-- Custom alert rule ID (`100100` or `100115`)
+- Custom alert rule ID (`100100` or `100101`)
 
 ## False positives
 
@@ -50,7 +50,7 @@ See the project's Linux detection test cases for the command examples.
 
 ## Expected result
 
-Wazuh generates an alert under rule `100100` for repeated failures involving the normal SSH failure path, or rule `100115` for the invalid-user failure path, when the configured correlation conditions are met.
+Wazuh generates an alert under rule `100100` for repeated failures involving the normal SSH failure path, or rule `100101` for the invalid-user failure path, when the configured correlation conditions are met.
 
 ## SOC triage guidance
 
