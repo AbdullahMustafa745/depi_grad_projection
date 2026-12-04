@@ -5,49 +5,125 @@ This file contains custom Wazuh rules for Windows authentication failures, brute
 ## Detection rules
 
 ```xml
-<group name="local,custom_detection,windows,">
+ <!-- Windows --> 
 
-  <rule id="100200" level="5">
-    <if_group>windows</if_group>
-    <field name="win.system.eventID">^4625$</field>
-    <description>Windows: failed logon for $(win.eventdata.targetUserName)</description>
-    <mitre><id>T1110</id></mitre>
-    <group>authentication_failures,</group>
-  </rule>
+ 
 
-  <rule id="100201" level="10" frequency="6" timeframe="120">
-    <if_matched_sid>100200</if_matched_sid>
-    <same_field>win.eventdata.ipAddress</same_field>
-    <description>UC1: Windows brute force - 6 failures in 2 min</description>
-    <mitre><id>T1110</id></mitre>
-    <group>brute_force,authentication_failures,</group>
-  </rule>
+<group name="local,custom_detection,windows,"> 
 
-  <rule id="100202" level="12">
-    <if_group>windows</if_group>
-    <field name="win.system.eventID">^1102$</field>
-    <description>UC2: Security audit log cleared</description>
-    <mitre><id>T1070.001</id></mitre>
-    <group>defense_evasion,</group>
-  </rule>
+ 
 
-  <rule id="100203" level="8">
-    <if_group>windows</if_group>
-    <field name="win.system.eventID">^4720$</field>
-    <description>UC3: New local user account created</description>
-    <mitre><id>T1136.001</id></mitre>
-    <group>persistence,</group>
-  </rule>
+  <!-- UC1: Failed logon (helper for brute force) --> 
 
-  <rule id="100205" level="9">
-    <if_group>windows</if_group>
-    <field name="win.system.eventID">^7045$</field>
-    <description>UC5: New service installed</description>
-    <mitre><id>T1543.003</id></mitre>
-    <group>persistence,</group>
-  </rule>
+  <rule id="100200" level="5"> 
 
-</group>
+    <if_group>windows</if_group> 
+
+    <field name="win.system.eventID">^4625$</field> 
+
+    <description>Windows: failed logon for $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress)</description> 
+
+    <mitre> 
+
+      <id>T1110</id> 
+
+    </mitre> 
+
+    <group>authentication_failures,</group> 
+
+  </rule> 
+
+ 
+
+  <!-- UC1: Brute force (6 failures in 2 min, same source) --> 
+
+  <rule id="100201" level="10" frequency="12" timeframe="120"> 
+
+    <if_matched_sid>100200</if_matched_sid> 
+
+    <same_field>win.eventdata.ipAddress</same_field> 
+
+    <description>UC1: Windows brute force from $(win.eventdata.ipAddress) - 12 failures in 2 min</description> 
+
+    <mitre> 
+
+      <id>T1110</id> 
+
+    </mitre> 
+
+    <group>brute_force,authentication_failures,</group> 
+
+  </rule> 
+
+ 
+
+  <!-- UC2: Security audit log cleared --> 
+
+  <rule id="100202" level="12"> 
+
+    <if_group>windows</if_group> 
+
+    <field name="win.system.eventID">^1102$</field> 
+
+    <description>UC2: Security audit log cleared by $(win.eventdata.subjectUserName)</description> 
+
+    <mitre> 
+
+      <id>T1070.001</id> 
+
+    </mitre> 
+
+    <group>defense_evasion,</group> 
+
+  </rule> 
+
+ 
+
+  <!-- UC3: New local user account created --> 
+
+  <rule id="100203" level="8"> 
+
+    <if_group>windows</if_group> 
+
+    <field name="win.system.eventID">^4720$</field> 
+
+    <description>UC3: User $(win.eventdata.targetUserName) created by $(win.eventdata.subjectUserName)</description> 
+
+    <mitre> 
+
+      <id>T1136.001</id> 
+
+    </mitre> 
+
+    <group>persistence,</group> 
+
+  </rule> 
+
+ 
+
+  <!-- UC5: New service installed --> 
+
+  <rule id="100205" level="9"> 
+
+    <if_group>windows</if_group> 
+
+    <field name="win.system.eventID">^7045$</field> 
+
+    <description>UC5: New service installed: $(win.eventdata.serviceName) ($(win.eventdata.imagePath))</description> 
+
+    <mitre> 
+
+      <id>T1543.003</id> 
+
+    </mitre> 
+
+    <group>persistence,</group> 
+
+  </rule> 
+
+ 
+
+</group> 
 ```
 
 ## Rule summary
