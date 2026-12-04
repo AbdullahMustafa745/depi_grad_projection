@@ -5,48 +5,103 @@ This file contains custom Wazuh rules for SSH brute-force detection, suspicious 
 ## Detection rules
 
 ```xml
-<group name="local,custom_detection,">
-  <rule id="100100" level="10" frequency="6" timeframe="120">
-    <if_matched_sid>5760</if_matched_sid>
-    <same_srcip />
-    <description>UC1: SSH brute force from $(srcip) - 6 failures in 2 min</description>
-    <mitre><id>T1110.001</id></mitre>
-    <group>brute_force,authentication_failures,</group>
-  </rule>
+<!-- Linux --> 
 
-  <rule id="100115" level="10" frequency="6" timeframe="120">
-    <if_matched_sid>5710</if_matched_sid>
-    <same_srcip />
-    <description>UC1: SSH brute force (invalid users) from $(srcip)</description>
-    <mitre><id>T1110.001</id></mitre>
-    <group>brute_force,authentication_failures,</group>
-  </rule>
+<group name="local,custom_detection,"> 
 
-  <rule id="100102" level="14" timeframe="300">
-    <if_sid>5715</if_sid>
-    <if_matched_sid>100100</if_matched_sid>
-    <same_srcip />
-    <description>UC2: SSH login SUCCESS after brute force from $(srcip)</description>
-    <mitre><id>T1078</id></mitre>
-    <group>suspicious_login,</group>
-  </rule>
+ 
 
-  <rule id="100114" level="9">
-    <if_group>audit_command</if_group>
-    <field name="audit.command" type="pcre2">^(rclone|scp|nc|ncat|ftp|sftp)$</field>
-    <description>UC5: Possible exfil tool: $(audit.command)</description>
-    <mitre><id>T1048</id></mitre>
-    <group>exfiltration,</group>
-  </rule>
+<!-- UC1: SSH brute force (valid users) --> 
 
-  <rule id="100120" level="11">
-    <if_group>audit</if_group>
-    <field name="audit.key">persistence_cron</field>
-    <description>UC4: Cron persistence - write to cron location</description>
-    <mitre><id>T1053.003</id></mitre>
-    <group>persistence,</group>
-  </rule>
-</group>
+<rule id="100100" level="10" frequency="6" timeframe="120"> 
+
+  <if_matched_sid>5760</if_matched_sid> 
+
+  <same_location /> 
+
+  <description>UC1: SSH brute force (valid users) on $(hostname) - 6 failures in 2 min</description> 
+
+  <mitre><id>T1110.001</id></mitre> 
+
+  <group>brute_force,authentication_failures,ssh_bf_detected,</group> 
+
+</rule> 
+
+ 
+
+<!-- UC1: SSH brute force (invalid users) --> 
+
+<rule id="100101" level="10" frequency="6" timeframe="120"> 
+
+  <if_matched_sid>5710</if_matched_sid> 
+
+  <same_location /> 
+
+  <description>UC1: SSH brute force (invalid users) on $(hostname) - 6 failures in 2 min</description> 
+
+  <mitre><id>T1110.001</id></mitre> 
+
+  <group>brute_force,authentication_failures,ssh_bf_detected,</group> 
+
+</rule> 
+
+ 
+
+<!-- UC2: Successful login after brute force (sequence) --> 
+
+<rule id="100102" level="14" timeframe="300"> 
+
+  <if_sid>5715,5501</if_sid> 
+
+  <if_matched_group>ssh_bf_detected</if_matched_group> 
+
+  <same_location /> 
+
+  <description>UC2: SSH login SUCCESS after brute force on $(hostname) - possible compromise</description> 
+
+  <mitre><id>T1078</id></mitre> 
+
+  <group>suspicious_login,</group> 
+
+</rule> 
+
+ 
+
+<!-- UC4: Persistence via cron / authorized_keys / systemd --> 
+
+<rule id="100110" level="11"> 
+
+  <if_sid>550,554</if_sid> 
+
+  <field name="file" type="pcre2">(cron|authorized_keys|/etc/systemd/system/)</field> 
+
+  <description>UC4: Linux persistence file changed: $(file)</description> 
+
+  <mitre><id>T1053.003</id><id>T1098.004</id></mitre> 
+
+  <group>persistence,</group> 
+
+</rule> 
+
+ 
+
+ <rule id="100120" level="11"> 
+
+  <if_group>audit</if_group> 
+
+  <field name="audit.key">persistence_cron</field> 
+
+  <description>UC4: Cron persistence - write to cron location ($(audit.file.name))</description> 
+
+  <mitre><id>T1053.003</id></mitre> 
+
+  <group>persistence,</group> 
+
+</rule> 
+
+ 
+
+</group> 
 ```
 
 ## Rule summary
@@ -54,9 +109,9 @@ This file contains custom Wazuh rules for SSH brute-force detection, suspicious 
 | Rule ID | Detection | Level |
 |---|---|---:|
 | `100100` | SSH brute force: six matching failures within 120 seconds | 10 |
-| `100115` | SSH brute force involving invalid users | 10 |
+| `100101` | SSH brute force involving invalid users | 10 |
 | `100102` | Successful SSH login after a brute-force alert | 14 |
-| `100114` | Execution of a possible data-exfiltration utility | 9 |
+| `100110` | Execution of a possible data-exfiltration utility | 9 |
 | `100120` | Write activity associated with the `persistence_cron` audit key | 11 |
 
 ## Deployment notes
