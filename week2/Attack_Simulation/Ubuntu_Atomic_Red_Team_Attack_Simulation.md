@@ -48,6 +48,9 @@ for i in {1..8}; do sshpass -p "WrongPass123" ssh -o StrictHostKeyChecking=no fa
 
 ### Attack vector path
 
+<img width="752" height="134" alt="image" src="https://github.com/user-attachments/assets/8c2183e6-496a-4e67-8b7a-25c7cf7614eb" />
+
+
 The script sends repeated SSH login attempts with incorrect credentials to the local SSH service. The SSH daemon logs each failed attempt, and the Wazuh agent forwards these logs to the Wazuh server.
 
 ### Detection use case and logic
@@ -60,8 +63,17 @@ The script sends repeated SSH login attempts with incorrect credentials to the l
 ### Evidence to capture
 
 - Command screenshot: Ubuntu Use Case 1 — test execution.
-- Alert screenshot: Ubuntu Use Case 1 — Wazuh alert.
-- Ollama screenshot: Ubuntu Use Case 1 — Ollama response on the victim machine.
+  
+<img width="383" height="200" alt="image" src="https://github.com/user-attachments/assets/614e1452-9ff7-48cd-b06a-0ada5d70cefa" />
+
+- alert screenshot: Ubuntu Use Case 1 — test execution.
+  
+<img width="389" height="155" alt="image" src="https://github.com/user-attachments/assets/d4ae80af-db29-4fe4-92e0-9b7915ea021e" />
+
+- ollama response screenshot: Ubuntu Use Case 1 — test execution.
+
+<img width="376" height="167" alt="image" src="https://github.com/user-attachments/assets/ad16a965-3b46-4432-8f2f-c34c77fc1ad4" />
+
 
 ## 3. Ubuntu Use Case 2: Successful SSH Login After Brute Force
 
@@ -79,6 +91,9 @@ ssh amr@127.0.0.1
 
 ### Attack vector path
 
+<img width="607" height="126" alt="image" src="https://github.com/user-attachments/assets/c30a8b08-20ce-413e-81d8-0b7ecb7fc754" />
+
+
 This scenario represents an attacker who guesses the correct password after multiple failed attempts and then logs in using a valid account.
 
 ### Detection use case and logic
@@ -95,6 +110,9 @@ When both conditions are met, Wazuh raises a level 14 alert.
 ### Evidence to capture
 
 - Alert screenshot: Ubuntu Use Case 2 — Wazuh alert.
+
+<img width="416" height="72" alt="image" src="https://github.com/user-attachments/assets/082cedff-0f2a-4738-8afa-352e58b9d1e1" />
+
 
 ## 4. Ubuntu Use Case 3: Persistence via Cron Job
 
@@ -116,6 +134,9 @@ Invoke-AtomicTest T1053.003 -TestNumbers 2 -Cleanup
 
 ### Attack vector path
 
+<img width="421" height="83" alt="image" src="https://github.com/user-attachments/assets/887ac8d6-0c12-41f2-b3ec-8246257786cb" />
+
+
 With root privileges, the test places a script named `persistevil` in cron folders (hourly, daily, weekly, and monthly). Cron can then execute it automatically according to its schedule, providing a persistence mechanism.
 
 ### Detection use case and logic
@@ -128,7 +149,13 @@ With root privileges, the test places a script named `persistevil` in cron folde
 ### Evidence to capture
 
 - Command screenshot: Ubuntu Use Case 3 — test execution.
+
+<img width="420" height="105" alt="image" src="https://github.com/user-attachments/assets/b06ec184-768f-49e7-b1a3-35d15dac683c" />
+
 - Alert screenshot: Ubuntu Use Case 3 — Wazuh alert.
+
+  <img width="422" height="268" alt="image" src="https://github.com/user-attachments/assets/c2991d1a-6119-4cef-b66a-c87f26c30a3f" />
+
 
 ## 5. Wazuh Dashboard Filter
 
