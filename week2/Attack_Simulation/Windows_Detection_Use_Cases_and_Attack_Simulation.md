@@ -115,6 +115,7 @@ The Atomic Red Team test creates a new local user. An attacker could use an addi
 ### Evidence
 
 - **Command screenshot:** Windows Use Case 3 — test execution.
+
   <img width="384" height="92" alt="image" src="https://github.com/user-attachments/assets/667756bd-97be-4697-b9bc-b382310084df" />
 
 - **Alert screenshot:** Windows Use Case 3 — Wazuh alert.
