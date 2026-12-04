@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-MITRE ATT&CK is a public knowledge base of attacker behavior. A **tactic** describes the attacker's goal (why), while a **technique** describes how the attacker achieves that goal. For example, Brute Force (`T1110`) is a technique under the Credential Access tactic.
+MITRE ATT&CK is a public knowledge base of attacker behavior. A **tactic** describe the attacker's goal (why), while a **technique** describes how the attacker achieves that goal. For example, Brute Force (`T1110`) is a technique under the Credential Access tactic.
 
 ## 2. How Detection Works in Wazuh
 
