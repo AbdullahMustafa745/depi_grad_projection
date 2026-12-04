@@ -57,6 +57,9 @@ Invoke-AtomicTest <TechniqueID> -TestNumbers <N> -Cleanup      # reverts the cha
 # 3. Testing Workflow
 Each use case below follows the same loop: install the test's prerequisites, run the attack command on the matching machine, confirm the Wazuh alert fires, then clean up.
 
+<img width="566" height="141" alt="image" src="https://github.com/user-attachments/assets/97c2fb28-489f-42fe-a0a4-5ec5e5bb597a" />
+
+
 # 4. Use Cases
 The four use cases below were selected to exercise both machines against a representative slice of the rule set you provided: credential brute-forcing, persistence, suspicious account/logon activity, and scripted download / data exfiltration.
 ## Use Case 1 — Brute-Force Authentication (T1110 / T1110.001)
