@@ -6,7 +6,7 @@ This document describes the test cases for the SOAR automation workflow using Wa
 
 ### Test procedure
 
-Run the test from a separate test VM that is **not on the allowlist**.
+Run the test from separate test VM that is **not on the allowlist**.
 
 The failed login attempts must:
 - Use a real Ubuntu user.
