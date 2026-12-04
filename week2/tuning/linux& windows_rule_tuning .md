@@ -64,7 +64,7 @@ The screenshot below shows the Wazuh Events view with failed-logon alerts from r
 
 | Platform | Rule IDs | Previous threshold | Tuned threshold |
 |---|---|---:|---:|
-| Linux – SSH failures | `100100`, `100115` | 6 in 120 seconds | 12 in 120 seconds |
+| Linux – SSH failures | `100100`, `100115` | 6 in 120 seconds |  12 in 120 seconds |
 | Windows – failed logons | `100201` | 6 in 120 seconds | 12 in 120 seconds |
 
 ## 5. Deployment and verification notes
