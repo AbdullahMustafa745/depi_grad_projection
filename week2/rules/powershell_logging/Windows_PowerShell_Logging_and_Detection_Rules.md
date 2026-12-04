@@ -54,6 +54,8 @@ Confirm that PowerShell events are being recorded, including:
 - Event ID `4104` — Script Block Logging.
 
 The Wazuh agent must collect the `Microsoft-Windows-PowerShell/Operational` channel.
+<img width="467" height="216" alt="image" src="https://github.com/user-attachments/assets/7e7f345e-f042-47c0-aa5c-80e7a3b23a76" />
+
 
 ## 3. Wazuh Detection Rules
 
