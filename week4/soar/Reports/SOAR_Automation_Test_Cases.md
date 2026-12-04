@@ -1,6 +1,6 @@
 # SOAR Automation Test Cases
 
-This document describes the test cases for the SOAR automation workflow using Wazuh, Ollama, and Ansible.
+This document describe the test cases for the SOAR automation workflow using Wazuh, Ollama, and Ansible.
 
 ## Test 1: SSH Brute Force (Rule 100102)
 
